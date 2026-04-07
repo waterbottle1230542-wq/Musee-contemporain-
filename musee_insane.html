@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Musée Contemporain - INSANE</title>
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: black;
+    color: white;
+    overflow-x: hidden;
+}
+header {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(180deg,#000,#111);
+    text-align: center;
+}
+h1 {
+    font-size: 70px;
+    text-shadow: 0 0 30px purple;
+}
+button {
+    padding: 15px 30px;
+    border: 2px solid purple;
+    background: transparent;
+    color: white;
+    cursor: pointer;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+button:hover {
+    background: purple;
+}
+section {
+    padding: 100px 20px;
+    max-width: 1000px;
+    margin: auto;
+    opacity: 0;
+    transform: translateY(60px);
+    transition: 1s;
+}
+section.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+.card {
+    background: #111;
+    padding: 30px;
+    border-radius: 20px;
+    margin-top: 20px;
+    transition: 0.4s;
+}
+.card:hover {
+    transform: scale(1.05);
+}
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
+    gap: 20px;
+}
+.gallery div {
+    height: 200px;
+    background: #222;
+    border-radius: 15px;
+}
+footer {
+    text-align: center;
+    padding: 40px;
+    background: #000;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Musée Contemporain</h1>
+<p>Immortaliser les créations</p>
+<button onclick="go()">Explorer</button>
+</header>
+
+<section id="start">
+<h2>Bienvenue</h2>
+<div class="card">Un musée numérique immersif où l’art devient éternel.</div>
+</section>
+
+<section>
+<h2>Concept</h2>
+<div class="card">L’esthétique + expression = immortalité artistique.</div>
+</section>
+
+<section>
+<h2>Artistes</h2>
+<div class="card">Baudelaire • Dalí • Flaubert • Malraux</div>
+</section>
+
+<section>
+<h2>Galerie</h2>
+<div class="gallery">
+<div></div><div></div><div></div><div></div>
+</div>
+</section>
+
+<section>
+<h2>Processus</h2>
+<div class="card">Recherche → Idées → Création → Évaluation</div>
+</section>
+
+<section>
+<h2>Bilan</h2>
+<div class="card">L’art traverse le temps et garde un message vivant.</div>
+</section>
+
+<footer>Projet interdisciplinaire</footer>
+
+<script>
+function go(){
+document.getElementById("start").scrollIntoView({behavior:"smooth"});
+}
+
+const sections = document.querySelectorAll("section");
+window.addEventListener("scroll", ()=>{
+sections.forEach(s=>{
+let pos = s.getBoundingClientRect().top;
+if(pos < window.innerHeight-100){
+s.classList.add("show");
+}
+});
+});
+</script>
+
+</body>
+</html>
